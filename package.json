@@ -1,0 +1,13 @@
+{
+  "name": "stadt-zuerich-einstufung",
+  "version": "1.0.0",
+  "description": "Browser-App zur nachvollziehbaren Funktionsstufen-Einstufung nach dem städtischen Lohnsystem der Stadt Zürich.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "lint": "node --check app.js && node --check server.js"
+  },
+  "keywords": ["stadt-zuerich", "einstufung", "sls", "personalreglement"],
+  "license": "MIT"
+}
