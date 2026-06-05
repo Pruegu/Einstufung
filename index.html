@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Einstufungsassistent Stadt Zürich</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-shell">
+      <nav class="topbar" aria-label="Hauptnavigation">
+        <a class="brand" href="#top" aria-label="Einstufungsassistent Start">
+          <span class="brand-mark"><span></span><span></span></span>
+          <span>
+            <strong>Stadt Zürich</strong>
+            <small>Einstufungsassistent</small>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="#workspace">Workspace</a>
+          <a href="#grundlagen">Grundlagen</a>
+          <a href="#export">Export</a>
+        </div>
+      </nav>
+
+      <section id="top" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Interaktive HR-Entscheidungsunterstützung · SLS 2026</p>
+          <h1>Moderne Einstufung statt Formularwüste.</h1>
+          <p>
+            Live-Analyse des Stellenbeschriebs, nutzbare Erfahrung, Dimensions-Scores,
+            Lohnband-Lage und Prüfhinweise in einem visuellen Cockpit.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#workspace">Jetzt einstufen</a>
+            <button class="button secondary" id="heroExample" type="button">Demo ansehen</button>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Live Vorschau">
+          <span class="status-dot">Live</span>
+          <div class="hero-level">FS <strong id="heroLevel">–</strong></div>
+          <p id="heroSummary">Noch keine Stelle analysiert.</p>
+          <div class="mini-meter"><span id="heroMeter"></span></div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section id="workspace" class="workspace">
+        <aside class="side-panel panel">
+          <div class="panel-heading">
+            <span class="step">01</span>
+            <div>
+              <h2>Stelle</h2>
+              <p>Beschreibung, Erfahrung und Kontext erfassen.</p>
+            </div>
+          </div>
+
+          <form id="assessmentForm">
+            <label for="jobTitle">Stellentitel</label>
+            <input id="jobTitle" name="jobTitle" type="text" placeholder="z. B. Leiterin Quartierentwicklung" autocomplete="off" />
+
+            <label for="description">Stellenbeschrieb</label>
+            <textarea id="description" name="description" rows="10" placeholder="Aufgaben, Verantwortung, Kompetenzen, Ausbildung, Führung, Budget, Entscheidungsbefugnisse ..."></textarea>
+
+            <div class="slider-card">
+              <div class="slider-header">
+                <label for="experience">Nutzbare Erfahrung</label>
+                <output id="experienceOutput">5 nE</output>
+              </div>
+              <input id="experience" name="experience" type="range" min="0" max="25" step="1" value="5" />
+              <div class="scale"><span>0</span><span>25</span></div>
+            </div>
+
+            <div class="field-grid">
+              <div>
+                <label for="directReports">Direkt unterstellte Mitarbeitende</label>
+                <input id="directReports" name="directReports" type="number" min="0" max="500" step="1" value="0" />
+              </div>
+              <div>
+                <label for="orgImpact">Organisationswirkung</label>
+                <select id="orgImpact" name="orgImpact">
+                  <option value="1">Team / Dienststelle</option>
+                  <option value="2">Departement</option>
+                  <option value="3">Stadtweit / politisch sichtbar</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="doc-checklist" aria-label="Dokumente und Nachweise">
+              <div class="checklist-title">
+                <strong>Nachweise</strong>
+                <span id="completenessBadge">0%</span>
+              </div>
+              <label><input type="checkbox" name="evidence" value="job" /> aktueller Stellenbeschrieb</label>
+              <label><input type="checkbox" name="evidence" value="org" /> Organigramm / Führungsspanne</label>
+              <label><input type="checkbox" name="evidence" value="salary" /> relevante Lohn-/Funktionsvergleichswerte</label>
+              <label><input type="checkbox" name="evidence" value="law" /> PR/AB-PR-Prüfung dokumentiert</label>
+            </div>
+
+            <div class="actions">
+              <button class="button primary" type="submit">Berechnen</button>
+              <button class="button secondary" type="button" id="exampleButton">Beispiel laden</button>
+              <button class="button ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="main-panel">
+          <div class="tabs" role="tablist" aria-label="Auswertung">
+            <button class="tab active" type="button" data-tab="cockpit">Cockpit</button>
+            <button class="tab" type="button" data-tab="dimensionen">Dimensionen</button>
+            <button class="tab" type="button" data-tab="pruefung">Prüfung</button>
+          </div>
+
+          <div id="cockpit" class="tab-panel active">
+            <div id="result" class="result empty" aria-live="polite">
+              <div class="empty-state">
+                <span>↯</span>
+                <h2>Bereit für die erste Einstufung</h2>
+                <p>Tippe einen Stellenbeschrieb ein oder lade das Demo-Beispiel. Die Auswertung aktualisiert sich live.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="dimensionen" class="tab-panel">
+            <div class="panel dimensions-panel">
+              <div class="panel-heading">
+                <span class="step">02</span>
+                <div>
+                  <h2>Dimensionen feinjustieren</h2>
+                  <p>Auto-Scores können überschrieben werden. Wert 0 bedeutet: Automatik verwenden.</p>
+                </div>
+              </div>
+              <div id="dimensionControls" class="dimensions"></div>
+            </div>
+          </div>
+
+          <div id="pruefung" class="tab-panel">
+            <div class="panel review-panel">
+              <div class="panel-heading">
+                <span class="step">03</span>
+                <div>
+                  <h2>HR-Prüfung</h2>
+                  <p>Checkliste für einen belastbaren Entscheid.</p>
+                </div>
+              </div>
+              <ol class="review-list">
+                <li>Stellenbeschrieb gegen tatsächliche Aufgaben, Kompetenzen und Verantwortung validieren.</li>
+                <li>Vergleichbare Funktionen in der Organisation prüfen und Abweichungen begründen.</li>
+                <li>nE separat dokumentieren: direkt nutzbare Berufs-, Führungs- und Projekterfahrung.</li>
+                <li>Aktuelle SLS-Lohnskala, Personalreglement und Ausführungsbestimmungen verbindlich anwenden.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="grundlagen" class="sources panel">
+        <div class="panel-heading">
+          <span class="step">04</span>
+          <div>
+            <h2>Grundlagen & Datenstand</h2>
+            <p>Offizielle Dokumente bleiben massgebend; die App macht Annahmen transparent.</p>
+          </div>
+        </div>
+        <div class="source-grid">
+          <article>
+            <span>SLS</span>
+            <h3>Städtisches Lohnsystem</h3>
+            <p>18 Funktionsstufen, Lohnband je Funktionsstufe und nutzbare Erfahrung von 0 bis 25.</p>
+            <a href="https://www.stadt-zuerich.ch/de/politik-und-verwaltung/arbeiten-bei-der-stadt/gut-zu-wissen/lohn-praemien.html" target="_blank" rel="noreferrer">HR-Seite öffnen</a>
+          </article>
+          <article>
+            <span>2026</span>
+            <h3>SLS-Lohnskala</h3>
+            <p>Gültig ab 1. April 2026; als wartbare Tabelle in der App hinterlegt.</p>
+            <a href="https://www.stadt-zuerich.ch/content/dam/web/de/politik-verwaltung/arbeiten-bei-der-stadt/gut-zu-wissen/sls-lohnskala-01.04.2026.pdf" target="_blank" rel="noreferrer">PDF öffnen</a>
+          </article>
+          <article>
+            <span>PR</span>
+            <h3>Personalrecht / AB PR</h3>
+            <p>Für verbindliche Einstufungen sind Personalrecht, AB PR und Beschlüsse massgebend.</p>
+            <a href="https://www.stadt-zuerich.ch/de/politik-und-verwaltung/politik-und-recht/amtliche-sammlung/1/177/Personalrecht.html" target="_blank" rel="noreferrer">Amtliche Sammlung öffnen</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="export" class="export-band">
+        <div>
+          <p class="eyebrow">Export</p>
+          <h2>Resultat für die Akte übernehmen</h2>
+          <p>Der aktuelle Einstufungsvorschlag kann als Kurztext kopiert werden.</p>
+        </div>
+        <button class="button primary" id="copyResult" type="button" disabled>Resultat kopieren</button>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
