@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Einstufungsassistent Stadt Zürich</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand" aria-label="An Stadt Zürich angelehntes Branding">
+        <span class="brand-mark"><span></span><span></span></span>
+        <div>
+          <strong>Stadt Zürich</strong>
+          <small>Einstufungsassistent</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#eingabe">Eingabe</a>
+        <a href="#resultat">Resultat</a>
+        <a href="#grundlagen">Grundlagen</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">SLS · Funktionsstufen 1–18 · nutzbare Erfahrung 0–25</p>
+          <h1>Nachvollziehbare Einstufung anhand des Stellenbeschriebs</h1>
+          <p>
+            Diese Web-App bewertet Aufgaben, Verantwortung, Anforderungen und Führungsumfang
+            aus einem Stellenbeschrieb und kombiniert sie mit der nutzbaren Erfahrung. Das Ergebnis
+            ist ein begründeter Vorschlag für Funktionsstufe, Lohnband-Lage und nächste HR-Prüfschritte.
+          </p>
+        </div>
+        <aside class="hero-card">
+          <strong>Wichtig</strong>
+          <p>Der Vorschlag ersetzt keine formelle Stellenbewertung. Verbindlich bleiben Personalrecht, AB PR, Stadtratsbeschlüsse und die aktuelle SLS-Lohnskala.</p>
+        </aside>
+      </section>
+
+      <section id="eingabe" class="grid two-cols">
+        <form id="assessmentForm" class="panel">
+          <div class="section-title">
+            <span>1</span>
+            <div>
+              <h2>Stellenbeschrieb erfassen</h2>
+              <p>Freitext einfügen oder die Bewertungsdimensionen manuell justieren.</p>
+            </div>
+          </div>
+
+          <label for="jobTitle">Stellentitel</label>
+          <input id="jobTitle" name="jobTitle" type="text" placeholder="z. B. Projektleiterin Digitalisierung" />
+
+          <label for="description">Stellenbeschrieb</label>
+          <textarea id="description" name="description" rows="11" placeholder="Aufgaben, Verantwortung, Kompetenzen, Ausbildung, Führung, Budget, Entscheidungsbefugnisse ..."></textarea>
+
+          <div class="form-row">
+            <div>
+              <label for="experience">Nutzbare Erfahrung (nE)</label>
+              <input id="experience" name="experience" type="number" min="0" max="25" step="1" value="5" />
+            </div>
+            <div>
+              <label for="directReports">Direkt unterstellte Mitarbeitende</label>
+              <input id="directReports" name="directReports" type="number" min="0" max="500" step="1" value="0" />
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Manuelle Präzisierung</legend>
+            <div id="dimensionControls" class="dimensions"></div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit">Einstufung berechnen</button>
+            <button type="button" id="exampleButton" class="secondary">Beispiel laden</button>
+            <button type="reset" class="ghost">Zurücksetzen</button>
+          </div>
+        </form>
+
+        <aside class="panel sticky" id="resultat" aria-live="polite">
+          <div class="section-title">
+            <span>2</span>
+            <div>
+              <h2>Resultat</h2>
+              <p>Vorschlag mit Begründung und Prüfhinweisen.</p>
+            </div>
+          </div>
+          <div id="result" class="result empty">
+            <p>Fülle die Eingabe aus und starte die Berechnung.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section id="grundlagen" class="panel sources">
+        <div class="section-title">
+          <span>3</span>
+          <div>
+            <h2>Regelgrundlagen und Datenstand</h2>
+            <p>Die App verweist auf die offiziellen Dokumente und hält Berechnungsannahmen transparent.</p>
+          </div>
+        </div>
+        <div class="cards">
+          <article>
+            <h3>Städtisches Lohnsystem</h3>
+            <p>18 Funktionsstufen, Lohnband je Funktionsstufe, nutzbare Erfahrung von 0 bis 25.</p>
+            <a href="https://www.stadt-zuerich.ch/de/politik-und-verwaltung/arbeiten-bei-der-stadt/gut-zu-wissen/lohn-praemien.html" target="_blank" rel="noreferrer">Offizielle HR-Seite öffnen</a>
+          </article>
+          <article>
+            <h3>SLS-Lohnskala 2026</h3>
+            <p>Gültig ab 1. April 2026; Mindestlohn und Lohnobergrenze werden berücksichtigt.</p>
+            <a href="https://www.stadt-zuerich.ch/content/dam/web/de/politik-verwaltung/arbeiten-bei-der-stadt/gut-zu-wissen/sls-lohnskala-01.04.2026.pdf" target="_blank" rel="noreferrer">PDF Lohnskala öffnen</a>
+          </article>
+          <article>
+            <h3>Personalrecht / AB PR</h3>
+            <p>Für verbindliche Entscheide sind Personalrecht, Ausführungsbestimmungen und Stadtratsbeschlüsse massgebend.</p>
+            <a href="https://www.stadt-zuerich.ch/de/politik-und-verwaltung/politik-und-recht/amtliche-sammlung/1/177/Personalrecht.html" target="_blank" rel="noreferrer">Amtliche Sammlung öffnen</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Prototyp im visuellen Stil der Stadt Zürich: klare Typografie, viel Weissraum, schwarz/weiss mit blauem Akzent.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
